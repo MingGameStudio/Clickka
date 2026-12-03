@@ -29,35 +29,42 @@ public class PlayerController : MonoBehaviour
 
     [Header("Coyote Time")]
     [SerializeField] private float coyoteTime = 0.2f;
-    private float coyoteTimeCounter;
+    [SerializeField] private float coyoteTimeCounter;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        _unlockedJump = false;
+        _unlockedJump = true;
         _unlockedLeftMovement = true;
         _unlockedRightMovement = true;
         // FOR NOW ZEHAAHAHAHHA, ignore my blackbeard ahh laugh
     }
     void Update()
     {
+        if (canJump && rb.linearVelocityY <= 0f)
+        {
+            coyoteTimeCounter = coyoteTime;
+        }
+        else {
+            coyoteTimeCounter -= Time.deltaTime;
+        }
         canJump = Physics2D.OverlapCircle(GroundDetector.transform.position, GroundDetectorRadius, jumpableGround);
         if (Input.GetKeyDown(KeyCode.UpArrow) || 
         Input.GetKeyDown(KeyCode.W) || 
         Input.GetKeyDown(KeyCode.Space))
         {
-            if (canJump && rb.linearVelocityY <= 0f)
-            {
-                Jump();
-                canJump = false;
-            } 
+            Jump();
         }
     } 
     void Jump()
     {
         if (_unlockedJump == true)
         {
+            if (coyoteTimeCounter > 0f)
+            {
+                coyoteTimeCounter = 0f;
                 rb.AddForce(new Vector2(0, JumpStrength), ForceMode2D.Impulse);
+            }
         }
     }
     void FixedUpdate()
