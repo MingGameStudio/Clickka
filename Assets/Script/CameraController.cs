@@ -26,7 +26,7 @@ public class CameraController : MonoBehaviour
     {
         if (playerCanFollow)
         {
-            transform.position = new Vector3(playerTransform.position.x, this.transform.position.y, this.transform.position.z);
+            transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y + 3f, this.transform.position.z);
         }
     }
 }

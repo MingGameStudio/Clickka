@@ -1,25 +1,35 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Player : MonoBehaviour
+public class PlayerController : MonoBehaviour
 {
     private Rigidbody2D rb;
 
     [Header("Variables")]
-    public bool _unlockedJump;
-    public bool _unlockedLeftMovement;
-    public bool _unlockedRightMovement;
 
-    [Header("Modifier")]
-    [SerializeField] float JumpStrength = 1;
+    [SerializeField] public bool _unlockedJump;
+    [SerializeField] public bool _unlockedLeftMovement;
+    [SerializeField] public bool _unlockedRightMovement;
+    // public bool UnlockedJump => _unlockedJump;
+    // public bool UnlockedLeftMovement => _unlockedLeftMovement;
+    // public bool UnlockedRightMovement => _unlockedRightMovement;
+
+    // Idk how to set up protection so i'll just leave it here like this for now
+
+    [Header("Movement")]
     [SerializeField] float LeftMovementAmount = 5;
     [SerializeField] float RightMovementAmount = 5;
 
-    //[Header("Jump")]
-    //[SerializeField] private LayerMask jumpableGround;
-    //[SerializeField] private Transform GroundDetector;
-    //[SerializeField] private float GroundDetectorRadius = 0.2f;
-    //[SerializeField] private bool _canJump;
+    [Header("Jump")]
+    [SerializeField] float JumpStrength = 10f;
+    [SerializeField] private bool canJump;
+    [SerializeField] private LayerMask jumpableGround;
+    [SerializeField] private Transform GroundDetector;
+    [SerializeField] private float GroundDetectorRadius = 0.2f;
+
+    [Header("Coyote Time")]
+    [SerializeField] private float coyoteTime = 0.2f;
+    private float coyoteTimeCounter;
 
     void Start()
     {
@@ -31,8 +41,25 @@ public class Player : MonoBehaviour
     }
     void Update()
     {
-        
+        canJump = Physics2D.OverlapCircle(GroundDetector.transform.position, GroundDetectorRadius, jumpableGround);
+        if (Input.GetKeyDown(KeyCode.UpArrow) || 
+        Input.GetKeyDown(KeyCode.W) || 
+        Input.GetKeyDown(KeyCode.Space))
+        {
+            if (canJump && rb.linearVelocityY <= 0f)
+            {
+                Jump();
+                canJump = false;
+            } 
+        }
     } 
+    void Jump()
+    {
+        if (_unlockedJump == true)
+        {
+                rb.AddForce(new Vector2(0, JumpStrength), ForceMode2D.Impulse);
+        }
+    }
     void FixedUpdate()
     {
         float moveInput = Input.GetAxisRaw("Horizontal");

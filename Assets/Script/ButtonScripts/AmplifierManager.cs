@@ -12,21 +12,17 @@ public class AmplifierManager : MonoBehaviour
     // the UI text element that displays the current cost of the income amplifier.
 
     [Header("Amplifier Settings")]
-    [SerializeField] float AmplifierPrice;
+    [SerializeField] float AmplifierCost;
     // the current price of the amplifier, which will be updated after each purchase.
-    [SerializeField] float InitAmplifierPrice;
-    // the initial price of the amplifier, which will be used to calculate the new price after each purchase.
     [SerializeField] float CostMultiplier = 2f;
-    [SerializeField] float IncomeAmplifierMultiplier = 1.1f;
     private float incomeAmplifierLevel = 1;
-    private float maxIncomeAmplifierLevel = 10;
+    private float maxIncomeAmplifierLevel = 5;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        InitAmplifierPrice = AmplifierPrice;
-        IncomeAmplifierCostText.text = "Cost: $" + AmplifierPrice;
+        IncomeAmplifierCostText.text = "Cost: $" + AmplifierCost;
         // the previous line sets the text of the AmplifierText UI element to display 
         // the price of the amplifier, prefixed with a dollar sign.
 
@@ -42,23 +38,28 @@ public class AmplifierManager : MonoBehaviour
             return;
             
         }
-        else if (moneyManager.money >= AmplifierPrice)
+        else if (moneyManager.money >= AmplifierCost)
         {
-            moneyManager.IncreaseMoney(-AmplifierPrice);
+            moneyManager.IncreaseMoney(-AmplifierCost);
             // this line deducts the cost of the amplifier from the player's current money 
             // by calling the IncreaseMoney method with a negative value.
-            AmplifierPrice = Mathf.Pow(CostMultiplier, incomeAmplifierLevel) * InitAmplifierPrice;
+            AmplifierCost = CostMultiplier * AmplifierCost;
             // this line increases the price of the amplifier for the 
             // next purchase by multiplying the current price by the priceMultiplier.
-            AmplifierPrice = Mathf.Round(AmplifierPrice * 100)/100;
+
+            AmplifierCost = Mathf.Round(AmplifierCost * 100)/100;
             // this line rounds the new price to two decimal places.
-            IncomeAmplifierCostText.text = "Cost: $" + AmplifierPrice;
+            IncomeAmplifierCostText.text = "Cost: $" + AmplifierCost;
             // this line updates the UI text to display the new cost of the amplifier.
-            button.moneyPerClickMultiplier *= IncomeAmplifierMultiplier;
             incomeAmplifierLevel++;
             // this line updates the UI text to display the new level of the amplifier.
             IncomeAmplifierLevelText.text = "Level: " + incomeAmplifierLevel;
             // this line updates the UI text to display the new level of the amplifier.
+
+
+
+            // The actual function of this button:
+            button.moneyPerClickMultiplier ++;
         }
         else
         {

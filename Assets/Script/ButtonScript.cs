@@ -14,7 +14,7 @@ public class ButtonScript : MonoBehaviour
         }
         else
         {
-            Debug.Log("Cligger");
+            Debug.Log("Clicked");
             moneyManager.IncreaseMoney(moneyPerClick * moneyPerClickMultiplier);
             // this, ok i don't need a fucking explanation on this
         }

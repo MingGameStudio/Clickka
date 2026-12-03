@@ -9,8 +9,8 @@ public class CameraFollowButtonScript : MonoBehaviour
     [SerializeField] TextMeshProUGUI CameraFollowCostText;
     [SerializeField] TextMeshProUGUI HasUnlockedCameraFollowText;
     // the UI text element that displays the current level of the income amplifier.
-
-    [Header("Amplifier Settings")]
+ 
+    [Header("Cost")]
     [SerializeField] float Cost;
 
     void Start()

@@ -14,11 +14,11 @@ public class WorkerManager : MonoBehaviour
 
     [Header("Worker Details")]
     [SerializeField] float WorkerCost;
-    [SerializeField] float WorkerCostMultiplier = 1.5f;
+    [SerializeField] float WorkerCostMultiplier = 2f;
     [SerializeField] float WorkerIncome = 1f;
     [SerializeField] float WorkerSpeed = 1f;
     private float workerLevel = 0;
-    private float maxWorkerLevel = 10;
+    private float maxWorkerLevel = 5;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
